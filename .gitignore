@@ -5,9 +5,9 @@ config.py
 *.csv
 *_inventory_raw.txt
 
+# local experiments
+debug_feed.py
+
 # python
 __pycache__/
 *.pyc
-
-# misc
-*.log
