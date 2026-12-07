@@ -1,0 +1,13 @@
+# secrets
+config.py
+
+# generated data
+*.csv
+*_inventory_raw.txt
+
+# python
+__pycache__/
+*.pyc
+
+# misc
+*.log
