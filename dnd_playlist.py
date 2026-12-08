@@ -4,26 +4,22 @@ import csv
 import requests
 import xml.etree.ElementTree as ET
 
-# --------------------------------------------------
-# CONFIGURATION
-# --------------------------------------------------
-
-PLEX_HOST = "192.168.0.69"
-PLEX_TOKEN = "MbHGCjSm58Ay9pKZveWw"
-
-DND_PLAYLIST_ID = 3884
+from config import PLEX_HOST, PLEX_TOKEN, DND_PLAYLIST_ID
 
 # --------------------------------------------------
 # DOWNLOAD PLAYLIST
 # --------------------------------------------------
 
 url = (
-    f"http://{PLEX_HOST}:32400/playlists/"
+    f"<scrubbed-url-domain>"
     f"{DND_PLAYLIST_ID}/items"
-    f"?X-Plex-Token={PLEX_TOKEN}"
 )
 
-response = requests.get(url)
+response = requests.get(
+    url,
+    headers={"X-Plex-Token": PLEX_TOKEN},
+    timeout=30,
+)
 response.raise_for_status()
 
 # --------------------------------------------------
@@ -61,7 +57,6 @@ for video in root.findall("Video"):
         "path": path,
         "size_bytes": size,
     })
-
 
 with open(
     "dnd_playlist.csv",
